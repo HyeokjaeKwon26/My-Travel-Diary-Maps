@@ -18,4 +18,4 @@ The independent offline climate and elevation layers use [Beck et al. (2023)](ht
 
 ## Rebuild
 
-Use Python 3.12 with numpy, rasterio, pyshp, scipy and netCDF4. Run `python build_landcover.py`, `python manifest.py`, then `python build_climate.py`. Publish only the gzipped regional files listed in the index and manifest.json. Keep previous release assets intact. Package world.gz, zones.gz, normals.gz and a fallback manifest.json with the apps.
+Use Python 3.12 with numpy, rasterio, pyshp, scipy and netCDF4. Run `python build_landcover.py`, `python manifest.py`, then `python build_climate.py`. Publish only the gzipped regional files listed in the index and manifest.json. Keep previous release assets intact. Copy the three gzip streams world.gz, zones.gz and normals.gz unchanged into each app’s assets/environment directory as world.bin, zones.bin and normals.bin. This preserves gzip framing through Android resource packaging. Include manifest.json as the offline index.
